@@ -2,23 +2,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://ozqwkqiojotxtnbypasl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96cXdrcWlvam90eHRuYnlwYXNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczODExODIsImV4cCI6MjA5Mjk1NzE4Mn0.BlSdh6GOwTkLx6UfIbkJUHP5IGsVQHlhzrg80d6f55o";
 
-// If keys are missing, we'll still export a client but it will fail on use, 
-// or we can handle it in the components. To prevent blank screen on load,
-// we must not throw at the top level here.
-export const supabase = createClient<Database>(
-  SUPABASE_URL || "https://placeholder.supabase.co", 
-  SUPABASE_PUBLISHABLE_KEY || "placeholder", 
-  {
-    auth: {
-      storage: localStorage,
-      persistSession: true,
-      autoRefreshToken: true,
-    }
+export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: {
+    storage: localStorage,
+    persistSession: true,
+    autoRefreshToken: true,
   }
-);
-
-// We can add a helper to check if it's configured
-export const isSupabaseConfigured = !!SUPABASE_URL && !!SUPABASE_PUBLISHABLE_KEY;
+});
